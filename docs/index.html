@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Shrink Check: a ten-minute stock leakage audit for small shops · Open MSME</title>
+<meta name="description" content="Free offline phone app for kirana and sari-sari shops: spot-count the few items that hold most of your stock value against your books, and match the credit book against the cash book line by line, without closing for a full stock-take.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Shrink Check: a ten-minute stock leakage audit for small shops">
+<meta property="og:description" content="Count the highest-value items blind, see shortages valued at cost with the share of stock you did not count stated beside them, and find credit entries with no cash behind them.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">shrink check</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Retail &amp; kirana · India + Philippines</div>
+      <h1>Shrink Check: a ten-minute leakage audit for a shop that cannot close</h1>
+      <p class="lede">You suspect stock or cash is leaking, but a full stock-take means shutting the shop for a day. Instead, count the ten or so items that hold most of the money on your shelves, compare each count with what your books say, and match the credit book against the cash book line by line.</p>
+      <div class="who">
+        <span class="pill">Kirana, sari-sari and general-store owners who suspect leakage</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p><strong>Spot count.</strong> You list the items worth watching, each with its cost price. When you run a check, you type the quantity your stock register, POS or sales book says is on hand. The app ranks the items by book value (quantity &times; cost) and picks the top ones for you. You then count them on the shelf, on a screen that <strong>does not show the book figure</strong>, so the person counting cannot simply &ldquo;find&rdquo; the number they expect.</p>
+        <p>Each counted item is compared with <em>book &minus; sold since the book figure</em>. A shortage is valued at your cost price. A surplus is reported <strong>separately</strong>, never netted off a shortage, because an extra tin of ghee does not explain three missing packs of tea.</p>
+        <p>Every result says how much of your book stock value was actually counted. A clean spot check reads &ldquo;No shortage in the 3 items counted&rdquo;, with the share of stock left unchecked beside it. It never says the shop has no leakage, and it never extrapolates.</p>
+        <p><strong>Credit against cash.</strong> You copy the credit lines for the same days from both records: the credit book (khata / listahan) and the bills and cash book. The app pairs each line with one partner on the other side (same kind, same customer, same amount to the paisa, dates within the gap you allow) and names every line with no partner, with what it may mean:</p>
+        <ul>
+          <li>marked repaid in the credit book, but no money for it in the cash book;</li>
+          <li>billed on credit, but never written in the credit book, so nobody will collect it;</li>
+          <li>credit written with no bill behind it, so the goods may have left unbilled;</li>
+          <li>money taken in against credit but not taken off the customer.</li>
+        </ul>
+        <p>One cash receipt can only pair with one credit line, so two repayments cannot hide behind one. Names are compared without case, spaces or punctuation (&ldquo;Asha Rao&rdquo; and &ldquo;asha rao.&rdquo; pair). A name spelt differently (&ldquo;Suresh&rdquo; and &ldquo;Suresh K&rdquo;) is <em>shown beside</em> the line as a possible partner, never paired silently.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Owners of small shops in India and the Philippines who leave staff at the counter, sell on credit, and cannot afford to close for a full count, but want to know whether stock or cash is going missing.</p>
+
+        <h2>How a check runs</h2>
+        <ol class="steps">
+          <li>On the Items tab, choose the currency (&#8377; or &#8369;) and list the items that hold the most money: name, unit (pieces, kg, litres or metres) and cost price per unit.</li>
+          <li>Start a check. Type the on-hand quantity from your books for each item. Blank means &ldquo;no figure&rdquo;, never zero.</li>
+          <li>Say how many to count and tap <em>Pick the top items by value</em>. The screen shows what share of book value they hold.</li>
+          <li>Start the count. Count each item where it really is: the shelf, the back room, the window. Write anything sold since you read the book figure. A line left blank is &ldquo;not counted&rdquo;.</li>
+          <li>Copy the credit lines from both records for the same days.</li>
+          <li>Read the result, copy it out as text or CSV, and press Finish. A finished check is filed in History and can no longer be changed.</li>
+        </ol>
+
+        <h2>A worked example (made up)</h2>
+        <p>Every name and number here is invented to show the arithmetic. It is the same case that was run by hand through the app in a browser before release.</p>
+        <p><strong>Items and book figures</strong>, cost price per unit:</p>
+        <ul>
+          <li>Tea 1kg pack, &#8377;400 &times; 20 on the books = &#8377;8,000.00</li>
+          <li>Ghee 1L, &#8377;550 &times; 10 = &#8377;5,500.00</li>
+          <li>Cigarettes (pack), &#8377;95 &times; 40 = &#8377;3,800.00</li>
+          <li>Toor dal, &#8377;120.50 per kg &times; 12.5 kg = &#8377;1,506.25</li>
+        </ul>
+        <p>Book value entered: &#8377;18,806.25. Picking the top 3 chooses tea, ghee and cigarettes, holding &#8377;17,300.00, which is 17,300 &divide; 18,806.25 = <strong>91.99%</strong> of the book value. The dal is not counted, and the result says so.</p>
+        <p><strong>The count.</strong> Tea: 1 pack sold since the book figure, so 19 expected; 17 counted: <strong>short 2 = &#8377;800.00</strong>. Ghee: 10 expected, 11 counted: over 1 = &#8377;550.00. Cigarettes: 40 expected, 38 counted: <strong>short 2 = &#8377;190.00</strong>.</p>
+        <p>Result: <strong>&ldquo;Short by &#8377;990.00 at cost, on 2 of the 3 items counted.&rdquo;</strong> The &#8377;550 surplus is listed apart. Netting it would have shown &#8377;440 and hidden more than half of the loss.</p>
+        <p><strong>Credit lines.</strong> Credit book: Ramesh repaid &#8377;500 on 20 Dec; Lata repaid &#8377;300 on 21 Dec; Suresh K took &#8377;250 on credit on 21 Dec. Bills and cash book: &ldquo;ramesh&rdquo; &#8377;500 repayment on 20 Dec; a bill on credit to &ldquo;Suresh&rdquo; for &#8377;250 on 21 Dec.</p>
+        <p>Ramesh pairs. Lata&rsquo;s &#8377;300 is <strong>marked repaid with no money in the cash book</strong>. The &#8377;250 bill to &ldquo;Suresh&rdquo; and the &#8377;250 credit to &ldquo;Suresh K&rdquo; do not pair, because the names differ. Each is flagged and shows the other as a possible partner. Fix the spelling in your own records, then run a new check.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone or start an emulator, then:</p>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/shrink-check-leakage-audit.git
+cd shrink-check-leakage-audit
+flutter create --platforms=android,ios .   # generates the platform folders
+flutter pub get
+flutter run
+
+flutter test      # the counting, valuation and matching rules
+flutter analyze</code></pre>
+
+        <h2>Related tools</h2>
+        <p>This tool reads figures from your books; it does not keep them. For the books themselves see <a href="https://sreenivas-sadhu-prabhakara.github.io/bolikhata-voice-ledger/">BoliKhata voice credit ledger</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/sari-sari-utang-store-credit-ledger/">Sari-sari utang ledger</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/din-close-daily-cash-tally/">Din-Close daily cash tally</a> and <a href="https://sreenivas-sadhu-prabhakara.github.io/khatam-reorder-predictor/">Khatam reorder predictor</a>.</p>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It is <strong>not a full stock-take</strong>. A clean spot check says nothing about items that were not counted. It does not say who took anything, or why: a wrong book figure, an unrecorded delivery, breakage and theft all show up the same way, as a difference.</p>
+        <p>Differences are valued at the cost price you typed, rounded half away from zero to the paisa or centavo on each line. A difference worth less than one paisa still shows as a difference in quantity. Nothing is projected to a whole-shop figure.</p>
+        <p>It is an internal check for the owner. No law, tax rule, rate or form is built in, and the text and CSV it copies out are in this tool&rsquo;s own layout, not any prescribed format.</p>
+        <p>Everything stays in the app&rsquo;s storage on one phone. There is no account, server, sync or backup, and the app makes no network calls. Anyone who can unlock the phone can open it. Copy each finished check out if you want to keep it.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
