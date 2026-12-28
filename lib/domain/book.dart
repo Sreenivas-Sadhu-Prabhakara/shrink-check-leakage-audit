@@ -200,13 +200,18 @@ class AppData {
     return Outcome(_with(items: [for (final i in items) i.id == id ? it : i], draft: nd), note);
   }
 
+  /// Removes an item. If the check in progress had figures for it, they go
+  /// too, and the owner is told, so a total does not change without a word.
   Outcome removeItem(String id) {
     final d = draft;
+    final l = d?.line(id);
+    final had = l != null && (l.bookMilli != null || l.countedMilli != null || l.soldSinceMilli != null);
     return Outcome(
       _with(
         items: items.where((i) => i.id != id).toList(),
         draft: d?.copyWith(lines: d.lines.where((l) => l.itemId != id).toList()),
       ),
+      had ? '"${l.name}" was removed, with its book figure and count in the check in progress.' : null,
     );
   }
 

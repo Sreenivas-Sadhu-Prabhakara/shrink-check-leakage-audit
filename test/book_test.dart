@@ -57,6 +57,14 @@ void main() {
     expect(l.unit, Unit.pcs);
   });
 
+  test('removing an item with figures in the check says what went with it (trap 24)', () {
+    final d = shop().setBook('tea', 20000).data;
+    final o = d.removeItem('tea');
+    expect(o.message, contains('"Tea 1kg" was removed, with its book figure and count'));
+    expect(o.data.draft!.line('tea'), isNull);
+    expect(d.removeItem('ghee').message, isNull);
+  });
+
   test('a cost change in the item list flows into the check in progress', () {
     final d = shop().editItem('ghee', 'Ghee 1 L', Unit.pcs, 60000).data;
     expect(d.draft!.line('ghee')!.costMinor, 60000);
