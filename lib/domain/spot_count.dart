@@ -208,9 +208,9 @@ class SpotResult {
   Iterable<LineResult> withStatus(LineStatus s) => results.where((r) => r.status == s);
   int get judgedCount => results.where((r) => r.varianceMilli != null).length;
 
-  /// Share of book value counted, in basis points (10000 = 100%). Null when
-  /// no book value was entered at all.
-  int? get coverageBp => totalBookMinor == 0 ? null : mulDivRound(countedBookMinor, 10000, totalBookMinor);
+  /// Share of book value counted, in basis points (10000 = 100%), rounded
+  /// down. Null when no book value was entered at all.
+  int? get coverageBp => totalBookMinor == 0 ? null : shareBp(countedBookMinor, totalBookMinor);
 
   /// The one-line answer. It never says "no leakage": only what was found in
   /// what was counted.

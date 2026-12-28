@@ -50,7 +50,7 @@ class CheckScreen extends StatelessWidget {
     final counted = sel.where((l) => l.countedMilli != null).length;
     final spot = d.spot;
     final selectedBook = sel.fold(0, (a, l) => a + (l.bookValueMinor ?? 0));
-    final bp = spot.totalBookMinor == 0 ? null : mulDivRound(selectedBook, 10000, spot.totalBookMinor);
+    final bp = spot.totalBookMinor == 0 ? null : shareBp(selectedBook, spot.totalBookMinor);
     Widget step(int n, String title, String status, Widget page) => Card(
       child: ListTile(
         leading: CircleAvatar(child: Text('$n')),

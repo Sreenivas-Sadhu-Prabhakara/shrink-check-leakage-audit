@@ -104,6 +104,21 @@ void main() {
     expect(d.pickTop(5).message, contains('Only 2 items have a book figure'));
   });
 
+  // Review: re-picking after counting silently cleared the counts of items
+  // that dropped out of the top N, so a counted shortage could vanish.
+  test('re-picking refuses to throw away counts already typed, naming them', () {
+    var d = shop().setBook('tea', 20000).data.setBook('ghee', 10000).data; // ₹8,000 and ₹5,500
+    d = d.pickTop(2).data.startCount(t0).data.setCounted('ghee', 8000).data;
+    d = d.setBook('ghee', 1000).data.setBook('dal', 50000).data; // ghee now ₹550, dal ₹6,000
+    final o = d.pickTop(2);
+    expect(identical(o.data, d), isTrue);
+    expect(o.message, contains('"Ghee 1L"'));
+    expect(o.data.draft!.line('ghee')!.countedMilli, 8000);
+    // Lines with nothing typed yet are still re-picked freely.
+    final fresh = shop().setBook('tea', 20000).data.setBook('ghee', 10000).data.pickTop(2).data;
+    expect(fresh.setBook('dal', 50000).data.pickTop(2).message, isNull);
+  });
+
   test('an empty check cannot be finished', () {
     expect(shop().finish(t0).message, contains('before finishing'));
   });
@@ -169,11 +184,13 @@ void main() {
     expect(txt, contains('DRAFT'));
     expect(txt, contains('not a full stock-take'));
     expect(txt, contains('No shortage in the 1 item counted.'));
-    expect(txt, contains('59.26%')); // ₹8,000 of ₹13,500
+    expect(txt, contains('59.25%')); // ₹8,000 of ₹13,500 = 59.259%, rounded down
     expect(txt, contains('Credit check not done'));
     final csv = csvReport(d.draft!).split('\n');
     expect(csv.first, startsWith('item,unit,cost_per_unit,book'));
-    expect(csv[1], 'Tea 1kg,pcs,400.00,20,0,20,20,0,0.00,match,no');
+    expect(csv[1], 'Tea 1kg,pcs,400.00,20,0,20,20,0,0.00,match,no,INR');
+    // Review: the money columns now say which currency they are in.
+    expect(csv.first, endsWith(',currency'));
   });
 
   test('report: a surplus is reported apart from the shortage', () {

@@ -109,6 +109,7 @@ String csvReport(Check c) {
       'difference_value',
       'status',
       'book_changed_after_count',
+      'currency',
     ],
   ];
   String q(int? m) =>
@@ -128,6 +129,7 @@ String csvReport(Check c) {
       money(r.valueMinor),
       r.status.name,
       l.bookChangedAfterCount ? 'yes' : 'no',
+      c.currency.code,
     ]);
   }
   return rows.map((r) => r.map(_csv).join(',')).join('\n');

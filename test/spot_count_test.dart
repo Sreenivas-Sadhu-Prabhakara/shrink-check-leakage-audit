@@ -72,6 +72,17 @@ void main() {
     expect(r.headline(inr).toLowerCase(), isNot(contains('no leakage')));
   });
 
+  // Review: coverage was rounded half up, so ₹2,49,992.01 of ₹2,50,002.01
+  // counted read "100%" with an item left uncounted. A share is rounded down.
+  test('coverage short of all the stock never reads as 100%', () {
+    final r = SpotResult.of([
+      line('Saffron tin', 24999201, book: 1000, counted: 1000),
+      line('Matchbox', 100, book: 10000, selected: false),
+    ]);
+    expect(r.coverageBp, 9999);
+    expect(r.coverageNote(inr), contains('99.99%'));
+  });
+
   test('nothing counted says so instead of reporting no shortage', () {
     final r = SpotResult.of([line('Tea', 40000, book: 20000)]);
     expect(r.headline(inr), 'Nothing counted and compared yet.');

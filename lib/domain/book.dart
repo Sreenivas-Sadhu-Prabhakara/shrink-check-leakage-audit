@@ -269,11 +269,25 @@ class AppData {
   Outcome setCounted(String itemId, int? milli) => _line(itemId, (l) => _set(l, counted: () => milli));
   Outcome setSoldSince(String itemId, int? milli) => _line(itemId, (l) => _set(l, sold: () => milli));
 
-  /// Selects exactly the [n] items with the highest book value.
+  /// Selects exactly the [n] items with the highest book value. It refuses,
+  /// naming them, rather than drop items that already have a count typed in:
+  /// deselecting clears a count, and a counted shortage must not vanish.
   Outcome pickTop(int n) {
     final d = draft;
     if (d == null) return Outcome(this, 'No check in progress.');
     final pick = topByBookValue(d.lines, n).toSet();
+    final counted = [
+      for (final l in d.lines)
+        if (l.selected && !pick.contains(l.itemId) && (l.countedMilli != null || l.soldSinceMilli != null))
+          '"${l.name}"',
+    ];
+    if (counted.isNotEmpty) {
+      return Outcome(
+        this,
+        'Not re-picked: ${counted.join(', ')} already ${counted.length == 1 ? 'has a count' : 'have counts'} typed in '
+        'and would drop out of the top $n. Untick ${counted.length == 1 ? 'it' : 'them'} yourself if you mean to.',
+      );
+    }
     var data = this;
     for (final l in d.lines) {
       if (l.selected != pick.contains(l.itemId)) data = data.setSelected(l.itemId, pick.contains(l.itemId)).data;

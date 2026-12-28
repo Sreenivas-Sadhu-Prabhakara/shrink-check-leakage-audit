@@ -105,7 +105,7 @@ class _BookPageState extends State<BookPage> {
             total == 0
                 ? 'No book value entered yet, so nothing can be ranked.'
                 : '${sel.length} chosen, holding ${cur.format(selValue)} of ${cur.format(total)} book value '
-                      '(${formatFixed(mulDivRound(selValue, 10000, total), 2, Grouping.western, trim: true)}%). '
+                      '(${formatFixed(shareBp(selValue, total), 2, Grouping.western, trim: true)}%). '
                       'Value = book quantity × cost price.',
           ),
           const SizedBox(height: 8),

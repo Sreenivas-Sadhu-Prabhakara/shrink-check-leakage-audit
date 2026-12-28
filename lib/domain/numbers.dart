@@ -106,6 +106,10 @@ int mulDivRound(int a, int b, int d) {
   return (neg ? -r : r).toInt();
 }
 
+/// [part] as a share of [whole] in basis points (10000 = 100%), rounded
+/// down, so a share short of the whole never reads as 100%.
+int shareBp(int part, int whole) => (BigInt.from(part) * BigInt.from(10000) ~/ BigInt.from(whole)).toInt();
+
 /// How the digits left of the point are grouped.
 enum Grouping { indian, western }
 

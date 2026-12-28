@@ -15,7 +15,8 @@ software for micro and small businesses in India and the Philippines. Explainer 
 - **Ranks your stock by book value.** You list the items worth watching, with cost price per
   unit (pieces, kg, litres or metres). For a check you type the on-hand quantity your books
   show. The app ranks items by quantity × cost and picks the top *N*. Items with no book
-  figure cannot be ranked, and the app says so.
+  figure cannot be ranked, and the app says so. Picking again after counting has started is refused,
+  naming the items, if it would drop one that already has a count typed in.
 - **Blind count.** The count screen does not show the book figures. A line left blank is
   *not counted*. It is never read as zero.
 - **Compares each count with the books.** Expected = book − sold since the book figure.
@@ -51,6 +52,7 @@ built in. The conventions it does follow are its own, and each one is tested:
 | Differences are valued at the cost price you enter, not at selling price | `lib/domain/spot_count.dart` | This tool's own convention, stated in the app and on every report |
 | Each line is rounded once, half away from zero, to a whole paisa or centavo. Totals are sums of rounded lines | `lib/domain/numbers.dart` `mulDivRound` | This tool's own convention |
 | Shortages and surpluses are never netted | `SpotResult` | This tool's own convention |
+| The share of book value counted is rounded down, so it never reads as 100% while anything is left uncounted | `shareBp` in `lib/domain/numbers.dart` | This tool's own convention |
 | A credit line pairs with at most one line on the other side | `reconcile` in `lib/domain/credit_check.dart` | This tool's own convention |
 | Text and CSV export | `lib/domain/report.dart` | This tool's own working layout. Not any prescribed form |
 
